@@ -9,6 +9,8 @@ import { HomeJsonLd } from "@/components/seo/HomeJsonLd";
 
 // Re-read the chain (ISR) at most once per minute.
 export const revalidate = 60;
+// Covers cold-cache warmup across 28 6h slots after 1s blocks.
+export const maxDuration = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { stats } = await getStakingData();

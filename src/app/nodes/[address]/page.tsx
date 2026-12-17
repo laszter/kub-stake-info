@@ -30,6 +30,8 @@ import { DataFreshness } from "@/components/ui/DataFreshness";
 import { NodeJsonLd } from "@/components/seo/NodeJsonLd";
 
 export const revalidate = 60;
+// Covers cold-cache warmup across 28 6h slots + 24h explorer hours after 1s blocks.
+export const maxDuration = 60;
 
 /** Official KUB staking site — the only place a delegator can stake to a pool. */
 const STAKING_SITE = "https://staking.kubchain.com/";
@@ -213,17 +215,14 @@ function BlocksValidatedSkeleton() {
     Neither `null` is handled here — the empty and unreadable cases are worded
     per series and belong next to the tab that shows them. */
 async function NodeActivityChartSection({ v }: { v: Validator }) {
-  // Sequential on purpose: the reward scan carries the chain head its buckets
-  // were cut from, and handing that to the block crawl is what puts both series
-  // on one hourly grid (see `getBlocksProducedSeries`). The scan is the cached
-  // network-wide one this page already awaits elsewhere, so the wait is a cache
-  // read, not a second scan. A failed scan just leaves the crawl to anchor
-  // itself.
+  // Sequential on purpose: the reward scan carries the finalized UTC chart end
+  // and hourly block boundaries, so handing those to the block crawl puts both
+  // series on the exact same UTC hour grid with zero extra RPC calls.
   const rewards = await getNetworkRewards();
   const blocks = await getBlocksProducedSeries(
     v.address,
-    rewards?.headBlock,
-    rewards?.headTime,
+    rewards?.chartEndTime,
+    rewards?.hourBlocks,
   );
   return (
     <NodeActivityChart

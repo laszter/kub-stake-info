@@ -110,7 +110,9 @@ const PAD_T = 14;
 /** Deep enough for two lines of x labels: a bucket's start time, and how long
     ago that was underneath it. */
 const PAD_B = 34;
-const PAD_L = 34;
+/** Left gutter, matched to `PAD_R_AXIS`: 1s blocks push top-validator hourly
+    ticks to `"2,000"` (5 chars), which clipped at the old `34` width. */
+const PAD_L = 42;
 /** Right gutter. A second series puts its axis labels there and needs the room;
     with one series the plot runs almost to the edge, as it always has. */
 const PAD_R_BARE = 12;

@@ -103,8 +103,8 @@ export function formatRatePercent(pct: number | null): string {
  * before the hour bucket takes over, and page staleness only ever pushes the
  * real age further past what we printed — never before it.
  *
- * `seconds` is always computed on the server (head block − last reward block,
- * times the fixed 3 s block time). Nothing in this project calls `Date.now()`
+ * `seconds` is always computed on the server (head block timestamp − last
+ * reward block timestamp). Nothing in this project calls `Date.now()`
  * while rendering on the client: `src/components/nodes/BlocksProducedChart.tsx`
  * (lines 95-100) derives its "3h ago" labels purely from two server-supplied
  * numbers, and `src/components/ui/DataFreshness.tsx` formats with a pinned
